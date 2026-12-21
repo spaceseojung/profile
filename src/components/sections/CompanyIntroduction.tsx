@@ -1,54 +1,32 @@
-import useScrollAnimation from '../../hooks/useScrollAnimation';
+import Img from '../common/Img';
+import { experience, scenes } from '../../data/content';
+import { clamp, useScroll } from '../../lib/scroll';
+
+const SPEED = [-0.05, 0.09, 0.05, -0.08]; // 사진마다 조금씩 다른 속도로 흘러요
 
 const CompanyIntroduction = () => {
-  const { ref: contentRef, isVisible: contentVisible } = useScrollAnimation();
-  const { ref: imageRef, isVisible: imageVisible } = useScrollAnimation();
+  const ref = useScroll<HTMLElement>((el) => {
+    el.querySelectorAll<HTMLElement>('.drift').forEach((f, i) => {
+      const r = f.parentElement!.getBoundingClientRect();
+      const d = clamp((r.top + r.height / 2 - innerHeight / 2) / innerHeight, -1, 1);
+      f.style.transform = `translateY(${d * SPEED[i] * innerHeight}px)`;
+    });
+  });
 
   return (
-    <section id="company" className="section" data-testid="section-company">
-      <div className="container">
-        <div className="company-grid">
-          <div 
-            ref={contentRef}
-            className={`company__content animate-on-scroll ${contentVisible ? 'visible' : ''}`}
-          >
-            <h2 className="company__title" data-testid="text-company-title">회사 소개</h2>
-
-            <div className="company__sections">
-              <div className="company__section">
-                <h4 className="company__section-title" data-testid="text-philosophy-title">1. 쉬고 싶은 공간에 대한 철학</h4>
-                <div className="company__section-content" data-testid="text-philosophy-content">
-                  <p>• 바쁜 현대인의 삶 속</p>
-                  <p>• 시간을 멈추게 하고 싶은 공간</p>
-                  <p>• 시간이 지날수록 완성되는 서정적 공간</p>
-                  <p>• 인본적·경관적 가치를 바탕으로 하는</p>
-                  <p>• ㈜스페이스 서정이 추구하는 공간입니다.</p>
-                </div>
-              </div>
-
-              <div className="company__section">
-                <h4 className="company__section-title" data-testid="text-experience-title">2. 다양하고, 폭 넓은 조경 경험</h4>
-                <div className="company__section-content" data-testid="text-experience-content">
-                  <p>• 개인 주택 정원에서 아파트 조경까지</p>
-                  <p>• 상업 공간에서 공공의 공원 조성까지</p>
-                  <p>• 조경특화, 플랜테리어, 모스인테리어, 이끼정원, 석가산 등</p>
-                  <p>• 이용자의 요구에 맞는 다양한 공간을 조성하는 회사입니다.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div 
-            ref={imageRef}
-            className={`company__image-container animate-on-scroll ${imageVisible ? 'visible' : ''}`}
-          >
-            <img
-              src="/images/company/company_1.jpg"
-              alt="자연 조경 작업 배경"
-              className="company__main-image"
-              data-testid="img-company-main"
-            />
-          </div>
+    <section className="company" aria-labelledby="exp-title" ref={ref}>
+      <div className="wander">
+        {scenes.map((s) => (
+          <div key={s.src}><Img className="drift" src={s.src} alt={s.alt} sizes="(max-width: 760px) 70vw, 46vw" /></div>
+        ))}
+        <div className="exp">
+          <h2 id="exp-title"><span className="thin">다양하고, 폭 넓은</span><br /> 조경 경험</h2>
+          {experience.ranges.map(([from, to]) => (
+            <p className="range" key={to}><span>{from}</span> <strong>{to}</strong></p>
+          ))}
+          <p className="kinds">{experience.fields}</p>
+          <p className="close">{experience.close}</p>
+          <div className="logo" role="img" aria-label="㈜스페이스 서정 로고" />
         </div>
       </div>
     </section>

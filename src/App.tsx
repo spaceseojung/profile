@@ -8,23 +8,11 @@ import DetailedProcesses from './components/sections/DetailedProcesses';
 import ConstructionCategories from './components/sections/ConstructionCategories';
 import ContactInformation from './components/sections/ContactInformation';
 
-import './styles/tokens.css';
-import './styles/base.css';
-import './styles/animations.css';
-import './styles/components/header.css';
-import './styles/components/footer.css';
-import './styles/components/cards.css';
-import './styles/sections/hero-section.css';
-import './styles/sections/ceo-introduction.css';
-import './styles/sections/major-projects.css';
-import './styles/sections/company-introduction.css';
-import './styles/sections/detailed-processes.css';
-import './styles/sections/construction-categories.css';
-import './styles/sections/contact-information.css';
+import './styles/site.css';
 
 function App() {
   return (
-    <div className="app">
+    <>
       <Header />
       <main>
         <HeroSection />
@@ -36,7 +24,7 @@ function App() {
         <ContactInformation />
       </main>
       <Footer />
-    </div>
+    </>
   );
 }
 

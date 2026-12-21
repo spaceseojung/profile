@@ -1,0 +1,261 @@
+/* 색: 로고의 초록, 이끼, 현무암, 마사토에서 가져왔어요 */
+:root {
+  --green: #36653e;
+  --deep: #1d2f22;
+  --moss: #b9c874;
+  --ink: #1b1f1b;
+  --sub: #586058;
+  --paper: #fbfbf7;
+  --stone: #eeefe7;
+  --line: #d9ddd6;
+  --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --r: 20px;
+  --logo: 996 / 678;
+  --gap: clamp(96px, 11vw, 168px);
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-padding-top: 64px; -webkit-text-size-adjust: 100%; }
+body { background: var(--paper); color: var(--ink); font: 400 1rem/1.6 var(--sans); font-synthesis: none; word-break: keep-all; overflow-wrap: anywhere; }
+img { display: block; width: 100%; object-fit: cover; background: #dde1d9; border-radius: var(--r); }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; padding: 0; }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+.wrap { width: min(100% - 48px, 1280px); margin-inline: auto; }
+section { padding: var(--gap) 0; }
+h2 { font: 700 clamp(1.75rem, 3vw, 2.5rem)/1.35 var(--sans); letter-spacing: -.02em; }
+h3 { font-size: 1.125rem; font-weight: 600; line-height: 1.45; }
+figcaption { margin-top: 12px; font-weight: 500; line-height: 1.45; }
+
+.wordmark { font: 400 1.125rem/1 Montserrat, var(--sans); }
+.wordmark b { font-weight: 700; }
+.top { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid var(--line); }
+.top-in { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.top .wordmark { color: var(--green); padding: 12px 0; }
+.top nav { display: flex; gap: 32px; }
+.top nav a { padding: 12px 0; font-size: .9375rem; font-weight: 500; }
+.top nav a:hover { color: var(--green); }
+.menu { display: none; }
+
+/* 고정 장면: 폰 주소창이 접혀도 높이가 변하지 않게 lvh를 써요 */
+.motion .stage { position: sticky; top: 0; height: 100vh; height: 100lvh; padding-top: 64px; overflow: hidden; }
+.logo { aspect-ratio: var(--logo); background: var(--green); -webkit-mask: url(/images/company/logo-mask.webp) center / contain no-repeat; mask: url(/images/company/logo-mask.webp) center / contain no-repeat; }
+
+/* 1. 둥근 문을 지나 정원으로 */
+.hero { position: relative; padding: 0; margin-top: -65px; }
+.motion .hero { height: 360vh; height: 360lvh; }
+.mark { position: absolute; top: 35%; }
+.hero .stage { background: var(--paper); }
+.hero-in { position: relative; display: flex; align-items: center; height: 100%; }
+.hero h1 { position: relative; z-index: 2; font: 600 clamp(2.375rem, 5vw, 4.5rem)/1.35 "Noto Serif KR", AppleMyungjo, Batang, serif; letter-spacing: -.03em; }
+.hero .lead { display: block; margin-bottom: 28px; font: 400 clamp(1.0625rem, 1.5vw, 1.3125rem)/1.5 var(--sans); letter-spacing: 0; color: var(--sub); }
+.hero .line { display: block; }
+.thin { font-weight: 300; }
+rt { font: 500 max(.2em, 13px)/1.4 var(--sans); letter-spacing: 0; color: var(--green); }
+.slot { position: absolute; right: -2%; top: 50%; width: min(54vw, 100svh - 96px, 800px); aspect-ratio: 1; transform: translateY(-50%); }
+.gate { overflow: hidden; margin-bottom: 48px; }
+.gate img { height: auto; max-height: 62svh; }
+.shade, .rings { display: none; }
+.motion .gate, .motion .shade { position: absolute; inset: 0; margin: 0; }
+.motion .gate img { border-radius: 0; background: none; width: 1714px; height: 800px; max-width: none; max-height: none; transform-origin: 0 0; }
+.motion .shade { display: block; background: #0e1710; opacity: 0; }
+.motion .rings { display: block; position: absolute; left: 0; top: 0; overflow: visible; }
+.rings path { fill: none; stroke: var(--green); stroke-width: 1.2; }
+.rings .thin { stroke-width: .5; }
+.poem { padding: 96px 0; }
+.poem h2 { margin-bottom: 28px; font-size: 1rem; font-weight: 600; line-height: 1.5; letter-spacing: 0; color: var(--green); }
+.beat { margin-bottom: 40px; }
+.beat span { display: block; font-size: clamp(1.0625rem, 1.5vw, 1.375rem); line-height: 1.5; }
+.beat strong { display: block; margin-top: 10px; font-size: clamp(1.75rem, 4vw, 3.5rem); font-weight: 700; line-height: 1.3; letter-spacing: -.03em; white-space: pre-line; }
+.motion .poem { position: absolute; inset: 64px 0 calc(100lvh - 100svh); padding: 0; color: #fff; pointer-events: none; }
+.motion .poem h2 { position: absolute; top: clamp(28px, 7svh, 64px); margin: 0; color: var(--moss); opacity: 0; }
+.motion .beats { position: absolute; inset: 0; display: grid; align-items: center; }
+.motion .beat { grid-area: 1 / 1; margin: 0; visibility: hidden; }
+.motion .beat span { color: #dfe6dc; }
+
+/* 2. 경험: 크기와 속도가 다른 사진 사이로 */
+.company { overflow: hidden; }
+.wander { margin-inline: 24px; display: grid; grid-template-columns: repeat(24, 1fr); row-gap: 96px; }
+.wander > :nth-child(1) { grid-column: 1 / 14; }
+.wander > :nth-child(2) { grid-column: 17 / 23; margin-top: 180px; }
+.wander > .exp { grid-row: 2; grid-column: 3 / 13; align-self: center; }
+.wander > :nth-child(3) { grid-row: 2; grid-column: 15 / 25; }
+.wander > :nth-child(4) { grid-row: 3; grid-column: 5 / 17; }
+.wander img { height: auto; aspect-ratio: 5 / 3; }
+.wander > :nth-child(2) img { aspect-ratio: 4 / 5; }
+.wander > :nth-child(3) img { aspect-ratio: 1; }
+.exp h2 { margin-bottom: 40px; }
+.range { margin-bottom: 20px; line-height: 1.4; }
+.range span { display: block; color: var(--sub); }
+.range strong { font-size: clamp(1.375rem, 2vw, 1.75rem); font-weight: 700; }
+.kinds { margin-top: 36px; font-weight: 600; color: var(--green); }
+.close { margin: 6px 0 40px; color: var(--sub); }
+.exp .logo { width: 200px; }
+
+/* 3. 산책로를 따라 옆으로 걷기 */
+.walk { padding: 0; background: var(--stone); }
+.track { position: relative; display: flex; flex-wrap: wrap; gap: 48px 24px; padding: 96px 24px; }
+.track h2 { position: relative; flex: 0 0 100%; }
+.post { display: contents; }
+.track figure { flex: 1 1 300px; }
+.track img { height: auto; aspect-ratio: 13 / 10; }
+.path { display: none; }
+.path.down { display: none; }
+.track figcaption { margin-top: 8px; font-size: .9375rem; font-weight: 400; }
+.track .big figcaption { font-size: 1.0625rem; font-weight: 600; }
+.path path { fill: none; stroke: #dcdccb; stroke-width: 44; vector-effect: non-scaling-stroke; }
+
+@media (min-width: 761px) {
+  .motion .track { flex-wrap: nowrap; gap: 0; width: max-content; height: calc(100svh - 64px); padding: 0 12vw 0 max(24px, (100vw - 1280px) / 2); --u: min(1svh, 1.25vw); }
+  .motion .track h2 { flex: none; align-self: center; margin-right: 7vw; }
+  .motion .post { position: relative; flex: none; display: flex; flex-direction: column; justify-content: center; gap: calc(3 * var(--u)); height: 100%; margin-right: 3vw; }
+  .motion .track figure { flex: none; }
+  .motion .track img { height: calc(var(--h) * var(--u)); width: calc(var(--h) * var(--u) * 1.3); }
+  .motion .big { --h: 42; }
+  .motion .small { --h: 27; align-self: flex-end; }
+  .motion .post:nth-of-type(even) .small { align-self: flex-start; }
+  .motion .path:not(.down) { display: block; position: absolute; left: 0; bottom: 8%; width: 100%; height: 64%; }
+}
+
+/* 4. 시공 중에서 완성으로 */
+.time { background: var(--deep); color: #fff; padding-bottom: 0; }
+.time > h2 { padding-bottom: 56px; }
+.motion .turn { height: 200vh; height: 200lvh; }
+.turn .stage { display: grid; grid-template-rows: 1fr auto; justify-items: center; }
+.frame { position: relative; border-radius: var(--r); width: min(100% - 48px, 1280px); }
+.frame img + img { margin-top: 8px; }
+.motion .frame img + img { margin: 0; }
+.motion .frame { height: calc(100svh - 64px - 24px - 116px); margin-top: 24px; overflow: hidden; }
+.motion .frame img { border-radius: 0; position: absolute; inset: 0; height: 100%; }
+.edge { display: none; }
+.motion .edge { display: block; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); border: 2px solid #fff; border-radius: 50%; }
+.note { display: flex; align-items: center; justify-content: space-between; gap: 8px 32px; width: min(100% - 48px, 1280px); height: 116px; margin-bottom: calc(100lvh - 100svh); }
+.note h3 { font-size: clamp(1.25rem, 2vw, 1.625rem); }
+.state { display: flex; align-items: center; gap: 14px; font-weight: 600; white-space: nowrap; }
+.state span:last-child { color: var(--moss); }
+.state b { width: clamp(72px, 12vw, 180px); height: 2px; background: rgb(255 255 255 / .28); }
+.state i { display: block; height: 100%; background: var(--moss); transform-origin: 0 0; }
+
+/* 5. 대표이사 */
+.ceo-in { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(32px, 7vw, 104px); align-items: center; }
+.tall { overflow: hidden; border-radius: var(--r); aspect-ratio: 4 / 5; }
+.tall img { border-radius: 0; height: 100%; object-position: 50% 46%; transform-origin: 75% 50%; }
+.ceo h2 { font-size: 1rem; line-height: 1.5; letter-spacing: 0; color: var(--green); }
+.ceo .name { margin: 8px 0 36px; font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 700; line-height: 1.3; letter-spacing: -.02em; }
+.ceo .name span { display: block; margin-top: 4px; font-size: 1.125rem; font-weight: 500; line-height: 1.5; letter-spacing: 0; }
+.ceo ul { padding-top: 24px; border-top: 1px solid var(--line); }
+.ceo li { padding: 6px 0; color: var(--sub); }
+
+/* 6. 세부 공종: 번갈아 엇갈린 작은 사진 */
+.processes { padding: clamp(72px, 7vw, 104px) 0; background: var(--stone); }
+.waves { display: grid; gap: 36px; margin-top: 36px; }
+.wave { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 0 20px; }
+.wave figure { position: relative; transform: translateY(calc(var(--d, 0) * (1 - var(--t, 1)) * 1px)); }
+@media (min-width: 761px) {
+  .wave figure:nth-of-type(odd) { --d: -14; }
+  .wave figure:nth-of-type(even) { --d: 34; }
+}
+.wave img { height: auto; aspect-ratio: 4 / 3; border-radius: calc(var(--r) * .8); }
+.wave figcaption, .wall figcaption { margin-top: 8px; font-weight: 600; }
+
+.categories { padding: clamp(56px, 6vw, 96px) 0; }
+/* 7. 시공 분야: 폭이 다른 사진을 돌담처럼. 6 + 5 + 6 = 17 */
+.wall { display: grid; grid-template-columns: repeat(60, 1fr); gap: 20px 0; margin: 32px -7px 0; }
+.wall figure { grid-column: span 12; padding: 0 7px; }
+.wall figure:is(:nth-child(1), :nth-child(5), :nth-child(13), :nth-child(17)) { grid-column: span 8; }
+.wall figure:is(:nth-child(3), :nth-child(10), :nth-child(15)) { grid-column: span 9; }
+.wall figure:is(:nth-child(4), :nth-child(14)) { grid-column: span 11; }
+.wall figure:is(:nth-child(7), :nth-child(11)) { grid-column: span 14; }
+.wall figure:nth-child(8) { grid-column: span 10; }
+.wall figure:nth-child(9) { grid-column: span 13; }
+.pic { height: clamp(100px, 15.5svh, 170px); overflow: hidden; border-radius: calc(var(--r) * .8); background: #dde1d9; }
+.pic img { height: 100%; border-radius: 0; }
+
+/* 배경: 종이색 바탕이 흙빛으로 천천히 이어지고, 구역이 만나는 곳에 갈퀴로 고른 마사토 결이 놓여요 */
+.company { background: linear-gradient(var(--paper) 55%, var(--stone)); }
+.ceo { background: linear-gradient(var(--paper) 35%, var(--stone)); }
+.categories { background: linear-gradient(var(--stone), var(--paper) 75%); }
+.company, .time, .ceo, .processes, .categories { position: relative; isolation: isolate; }
+.ceo, .processes, .categories { overflow: clip; }
+.company::before, .time::before, .ceo::after, .processes::before, .processes::after, .categories::before {
+  content: ""; position: absolute; z-index: -1; --d: clamp(560px, 84vw, 1240px); width: var(--d); height: var(--d); background: url(/images/rake.svg) center / contain; pointer-events: none;
+}
+.company::before { opacity: .65; left: calc(var(--d) * -.42); top: 38%; }
+.ceo::after { right: calc(var(--d) * -.4); bottom: calc(var(--d) * -.5); }
+.processes::before { right: calc(var(--d) * -.4); top: calc(var(--d) * -.5); }
+.processes::after { left: calc(var(--d) * -.4); bottom: calc(var(--d) * -.5); }
+.categories::before { left: calc(var(--d) * -.4); top: calc(var(--d) * -.5); }
+.time { overflow: clip; }
+.time::before { right: calc(var(--d) * -.3); top: calc(var(--d) * -.5); background-image: url(/images/rake-dark.svg); }
+
+/* 연락처 */
+.contact { background: var(--green); color: #fff; padding-bottom: 96px; }
+.contact :focus-visible { outline-color: #fff; }
+.contact-in { display: grid; grid-template-columns: 5fr 7fr; gap: 56px 24px; }
+.contact .logo { width: 260px; margin-top: 48px; background: #fff; }
+.contact dl > div { display: grid; grid-template-columns: 112px 1fr; align-items: baseline; padding: 14px 0; border-top: 1px solid rgb(255 255 255 / .24); }
+.contact dt { color: #dbe6d9; }
+.contact dd { margin: 0; font-size: 1.0625rem; font-variant-numeric: tabular-nums; }
+.contact .big dd { font-size: clamp(1.375rem, 2vw, 1.75rem); font-weight: 600; line-height: 1.35; }
+.contact dd a { display: inline-block; padding: 6px 0; margin: -6px 0; }
+.contact dd a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.foot { background: var(--green); color: #dbe6d9; font-size: .9375rem; }
+.foot-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding: 32px 0; border-top: 1px solid rgb(255 255 255 / .24); }
+.foot .wordmark { color: #fff; }
+
+
+@media (prefers-reduced-motion: no-preference) {
+  .rings path { animation: draw 1.6s cubic-bezier(.3, 0, .2, 1) backwards; }
+  @keyframes draw { from { stroke-dasharray: 1 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1 1; stroke-dashoffset: 0; } }
+}
+
+@media (max-width: 900px) {
+  .menu { display: block; min-width: 56px; height: 44px; margin-right: -12px; padding: 0 12px; border: 0; background: none; color: inherit; font: 600 1rem/1.3 var(--sans); cursor: pointer; }
+  .top nav { display: none; position: absolute; inset: 100% 0 auto; flex-direction: column; gap: 0; padding: 8px 24px 24px; background: var(--paper); border-bottom: 1px solid var(--line); }
+  .top nav.open { display: flex; }
+  .top nav a { padding: 14px 0; font-size: 1.125rem; border-bottom: 1px solid var(--line); }
+  .top nav a:last-child { border: 0; }
+}
+@media (max-width: 760px) {
+  :root { --r: 14px; }
+  .wander { margin-inline: 12px; }
+  .hero-in { align-items: flex-start; padding-top: 44px; }
+  .slot { width: min(108vw, 100svh - 300px); right: auto; left: 50%; top: auto; bottom: calc(100lvh - 100svh + 12px); transform: translateX(-44%); }
+  .beat strong { font-size: min(8.2vw, 2.25rem); }
+  .wander { row-gap: 56px; }
+  .wander > :nth-child(1) { grid-column: 1 / 21; }
+  .wander > :nth-child(2) { grid-row: 2; grid-column: 11 / 25; margin-top: 0; }
+  .wander > .exp { grid-row: 3; grid-column: 2 / 24; }
+  .wander > :nth-child(3) { grid-row: 4; grid-column: 1 / 17; }
+  .wander > :nth-child(4) { grid-row: 5; grid-column: 5 / 25; }
+  .exp .logo { width: 168px; }
+  .motion .walk { overflow: clip; }
+  .motion .walk .stage { position: static; height: auto; padding: 0; overflow: visible; }
+  .track { display: block; padding: 72px 16px; }
+  .track h2 { margin: 0 8px 28px; }
+  .track figure { position: relative; margin-bottom: 28px; }
+  .track img { aspect-ratio: 3 / 2; }
+  .track .big { width: 84%; }
+  .track .small { width: 62%; }
+  .post figure:last-child { margin-left: auto; }
+  .path.down { display: block; position: absolute; left: 6%; top: 0; width: 88%; height: 100%; }
+  .path path { stroke-width: 30; }
+  .note { flex-direction: column; align-items: flex-start; justify-content: center; }
+  .frame { width: calc(100% - 24px); }
+  .motion .frame { margin-top: 0; height: calc(100svh - 64px - 116px); }
+  .ceo-in, .contact-in { grid-template-columns: 1fr; }
+  .processes, .categories { padding: 48px 0 64px; }
+  .waves { gap: 14px; margin-top: 24px; }
+  .wave { grid-template-columns: repeat(3, 1fr); gap: 14px 10px; }
+  .wave figure:nth-of-type(3n+2) { --d: 26; }
+  .wave figcaption, .wall figcaption { margin-top: 6px; font-size: .875rem; }
+    .wall { grid-template-columns: repeat(20, 1fr); gap: 14px 0; margin: 24px -5px 0; }
+  /* 4 + 3 + 4 + 3 + 3 = 17 */
+  .wall figure:nth-child(n) { grid-column: span 6; padding: 0 5px; }
+  .wall figure:is(:nth-child(1), :nth-child(4), :nth-child(9), :nth-child(11)) { grid-column: span 5; }
+  .wall figure:is(:nth-child(2), :nth-child(10)) { grid-column: span 4; }
+  .wall figure:is(:nth-child(6), :nth-child(12), :nth-child(16)) { grid-column: span 8; }
+  .pic { height: clamp(60px, 10svh, 92px); }
+  .contact { padding-bottom: 64px; }
+  .contact .logo { width: 200px; margin-top: 32px; }
+  .contact dl > div { grid-template-columns: 88px 1fr; }
+}
