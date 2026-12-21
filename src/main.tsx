@@ -6,7 +6,9 @@ import "@fontsource/montserrat/latin-700.css";
 import { flushSync } from "react-dom";
 import App from "./App";
 import { restoreScroll } from "./lib/scroll";
+import { boot } from "./lib/boot";
 
 const root = createRoot(document.getElementById("root")!);
 flushSync(() => root.render(<App />));
 restoreScroll();
+boot();

@@ -57,6 +57,7 @@ const ask = () => { id ||= requestAnimationFrame(run); };
 addEventListener('scroll', ask, { passive: true });
 /* 화면 크기·배치가 바뀌면 다시 재고, 멀리 있는 구역까지 한 번에 맞춰요 */
 const askAll = () => { epoch++; all = true; ask(); };
+export const refresh = askAll;
 addEventListener('resize', askAll);
 /* 사진 칸은 크기가 미리 정해져 있어서, 사진이 도착해도 다시 잴 필요가 없어요. 페이지 크기가 실제로 바뀔 때만 다시 재요 */
 addEventListener('load', ask, true);
