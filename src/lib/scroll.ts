@@ -50,6 +50,16 @@ export const passed = (rect: DOMRect, stage: HTMLElement) =>
 
 export const narrow = matchMedia('(max-width: 760px)');
 
+/* 폰에서는 스크롤과 따로 노는 느낌이 없도록, 화면에 들어올 때 한 번만 부드럽게 자리를 잡아요 */
+const seen = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver((list) => {
+  list.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); seen!.unobserve(e.target); } });
+}, { rootMargin: '0px 0px -8% 0px' });
+export const settle = (el: HTMLElement) => {
+  if (el.dataset.s) return;
+  el.dataset.s = '1';
+  if (seen) seen.observe(el); else el.classList.add('in');
+};
+
 /* 옆으로 지나가는 사진은 미리 받아 둬요 */
 export const preload = (el: HTMLElement) =>
   el.querySelectorAll<HTMLImageElement>('img[loading="lazy"]').forEach((i) => { i.loading = 'eager'; });

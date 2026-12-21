@@ -1,6 +1,6 @@
 import Img from '../common/Img';
 import { pairs, projects } from '../../data/content';
-import { clamp, narrow, passed, preload, useScroll } from '../../lib/scroll';
+import { clamp, narrow, passed, preload, settle, useScroll } from '../../lib/scroll';
 
 /* 큰 사진과 작은 사진을 두 장씩 묶어요 */
 const pairUp = projects.flatMap((p, i) => (i % 2 ? [] : [[p, projects[i + 1]] as const]));
@@ -8,18 +8,14 @@ const pairUp = projects.flatMap((p, i) => (i % 2 ? [] : [[p, projects[i + 1]] as
 /* 산책로를 따라 시공 사례를 지나가요. 넓은 화면은 옆으로, 폰은 아래로 걸어요 */
 const Walk = () => {
   const ref = useScroll<HTMLElement>((el, rect) => {
-    preload(el);
     const stage = el.querySelector<HTMLElement>('.stage')!, track = el.querySelector<HTMLElement>('.track')!;
-    const [across, down] = el.querySelectorAll<HTMLElement>('.path');
+    const across = el.querySelector<HTMLElement>('.path')!;
     if (narrow.matches) {
       el.style.height = track.style.transform = '';
-      down.style.clipPath = `inset(0 0 ${clamp(1 - (innerHeight * 0.72 - rect.top) / rect.height) * 100}% 0)`;
-      el.querySelectorAll<HTMLElement>('figure').forEach((f, i) => {
-        const t = clamp((innerHeight - f.getBoundingClientRect().top) / (innerHeight * 0.45));
-        f.style.transform = `translateX(${(1 - t) * (i % 2 ? 1 : -1) * 16}px)`;
-      });
+      el.querySelectorAll<HTMLElement>('figure').forEach((f) => { f.style.transform = ''; settle(f); });
       return;
     }
+    preload(el);
     el.querySelectorAll<HTMLElement>('.big').forEach((f) => { f.style.transform = ''; });
     const travel = Math.max(0, track.scrollWidth - stage.offsetWidth);
     const height = `${travel + stage.offsetHeight}px`;
@@ -50,7 +46,7 @@ const Walk = () => {
             <div className="post" key={a.src}>
               {(i % 2 ? [b, a] : [a, b]).map((p) => (
                 <figure key={p.src} className={p === a ? 'big' : 'small'}>
-                  <Img src={p.src} alt={p.alt} sizes="(max-width: 760px) 82vw, 34vw" />
+                  <Img src={p.src} alt={p.alt} sizes="(max-width: 760px) 60vw, 34vw" />
                   <figcaption>{p.title}</figcaption>
                 </figure>
               ))}
@@ -67,10 +63,18 @@ const Turn = ({ pair }: { pair: (typeof pairs)[number] }) => {
   const ref = useScroll<HTMLElement>((el, rect) => {
     const stage = el.querySelector<HTMLElement>('.stage')!, frame = el.querySelector<HTMLElement>('.frame')!;
     const t = clamp((passed(rect, stage) - 0.04) / 0.82);
-    const r = (Math.hypot(frame.offsetWidth, frame.offsetHeight) / 2 + 4) * t;
-    el.querySelector<HTMLElement>('.after')!.style.clipPath = `circle(${r}px at 50% 50%)`;
-    const ring = el.querySelector<HTMLElement>('.edge')!;
-    ring.style.width = ring.style.height = `${r * 2}px`;
+    /* 둥근 창을 키우고 안쪽 사진은 반대로 줄여요. 다시 그리지 않아서 폰에서도 매끄러워요 */
+    const w = frame.offsetWidth, h = frame.offsetHeight, full = Math.hypot(w, h) / 2 + 4, k = Math.max(t, 0.002);
+    const lens = el.querySelector<HTMLElement>('.lens')!, edge = el.querySelector<HTMLElement>('.edge')!, photo = el.querySelector<HTMLElement>('.after')!;
+    const size = `${full * 2}px`;
+    if (lens.style.width !== size || photo.style.width !== `${w}px` || photo.style.height !== `${h}px`) {
+      lens.style.width = lens.style.height = edge.style.width = edge.style.height = size;
+      photo.style.width = `${w}px`;
+      photo.style.height = `${h}px`;
+    }
+    lens.style.transform = `translate(-50%, -50%) scale(${k})`;
+    edge.style.transform = `translate(-50%, -50%) scale(${t ? k + 2 / full : 0})`;
+    photo.style.transform = `translate(-50%, -50%) scale(${1 / k})`;
     const [a, b] = el.querySelectorAll<HTMLElement>('.state span');
     a.style.opacity = String(1 - 0.55 * t);
     b.style.opacity = String(0.45 + 0.55 * t);
@@ -82,8 +86,10 @@ const Turn = ({ pair }: { pair: (typeof pairs)[number] }) => {
       <div className="stage">
         <div className="frame">
           <Img src={pair.before} alt={`시공 중: ${pair.a}`} sizes="(max-width: 760px) 100vw, 1280px" />
-          <Img className="after" src={pair.after} alt={`완성: ${pair.b}`} sizes="(max-width: 760px) 100vw, 1280px" />
           <div className="edge" />
+          <div className="lens">
+            <Img className="after" src={pair.after} alt={`완성: ${pair.b}`} sizes="(max-width: 760px) 100vw, 1280px" />
+          </div>
         </div>
         <div className="note">
           <h3>{pair.title}</h3>

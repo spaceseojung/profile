@@ -19,10 +19,17 @@ const HeroSection = () => {
     const s = Math.max(mix((2 * R) / IMG.h, cover, t), (box.b - box.t) / IMG.h, (box.r - box.l) / IMG.w);
     const x = clamp(cx - IMG.x * s, box.r - IMG.w * s, box.l), y = clamp(cy - IMG.y * s, box.b - IMG.h * s, box.t);
 
-    $('.gate').style.clipPath = `circle(${r}px at ${cx}px ${cy}px)`;
-    $('.gate img').style.transform = `translate(${x}px, ${y}px) scale(${s})`;
+    /* 원을 다시 그리지 않고, 둥근 창을 키우면서 안쪽 사진은 반대로 줄여 제자리에 둬요 */
+    const full = Math.hypot(W, H) / 2 + 8, k = r / full, lens = $('.lens'), size = `${full * 2}px`;
+    if (lens.style.width !== size) lens.style.width = lens.style.height = size;
+    lens.style.borderRadius = t === 1 ? '0' : '50%';
+    lens.style.transform = `translate(${cx - r}px, ${cy - r}px) scale(${k})`;
+    $('.lens img').style.transform = `translate(${(x - cx + r) / k}px, ${(y - cy + r) / k}px) scale(${s / k})`;
     $('.shade').style.opacity = String(clamp((p - 0.24) / 0.14) * 0.72);
-    $('.rings').style.transform = `translate(${cx - 100}px, ${cy - 100}px) scale(${r / 78})`;
+    const rings = $('.rings'), wide = `${Math.round((R * 400) / 78)}px`;
+    if (rings.style.width !== wide) rings.style.width = rings.style.height = wide;
+    rings.style.transform = `translate(${cx}px, ${cy}px) scale(${r / (R * 2)}) translate(-50%, -50%)`;
+    rings.style.visibility = t === 1 ? 'hidden' : 'visible';
     const h1 = $('h1');
     h1.style.opacity = String(1 - clamp(t / 0.3));
     h1.style.transform = `translateY(${-t * H * 0.35}px)`;
@@ -46,8 +53,10 @@ const HeroSection = () => {
       <span id="company" className="mark" />
       <div className="stage">
         <div className="gate">
-          <img src="/images/grid/GRID0.webp" alt="큰 돌과 이끼, 고사리가 있는 정원" width={IMG.w} height={IMG.h} />
-          <div className="shade" />
+          <div className="lens">
+            <img src="/images/grid/GRID0.webp" alt="큰 돌과 이끼, 고사리가 있는 정원" width={IMG.w} height={IMG.h} />
+            <div className="shade" />
+          </div>
         </div>
         {/* 로고의 이중 원 */}
         <svg className="rings" viewBox="0 0 200 200" width="200" height="200" aria-hidden="true">

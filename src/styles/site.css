@@ -56,9 +56,11 @@ rt { font: 500 max(.2em, 13px)/1.4 var(--sans); letter-spacing: 0; color: var(--
 .gate img { height: auto; max-height: 62svh; }
 .shade, .rings { display: none; }
 .motion .gate, .motion .shade { position: absolute; inset: 0; margin: 0; }
-.motion .gate img { border-radius: 0; background: none; width: 1714px; height: 800px; max-width: none; max-height: none; transform-origin: 0 0; }
+.motion .gate { overflow: hidden; }
+.motion .gate .lens { position: absolute; left: 0; top: 0; overflow: hidden; transform-origin: 0 0; }
+.motion .gate img { position: absolute; left: 0; top: 0; border-radius: 0; background: none; width: 1714px; height: 800px; max-width: none; max-height: none; transform-origin: 0 0; }
 .motion .shade { display: block; background: #0e1710; opacity: 0; }
-.motion .rings { display: block; position: absolute; left: 0; top: 0; overflow: visible; }
+.motion .rings { display: block; position: absolute; left: 0; top: 0; overflow: visible; transform-origin: 0 0; }
 .rings path { fill: none; stroke: var(--green); stroke-width: 1.2; }
 .rings .thin { stroke-width: .5; }
 .poem { padding: 96px 0; }
@@ -122,12 +124,15 @@ rt { font: 500 max(.2em, 13px)/1.4 var(--sans); letter-spacing: 0; color: var(--
 .motion .turn { height: 200vh; height: 200lvh; }
 .turn .stage { display: grid; grid-template-rows: 1fr auto; justify-items: center; }
 .frame { position: relative; border-radius: var(--r); width: min(100% - 48px, 1280px); }
-.frame img + img { margin-top: 8px; }
-.motion .frame img + img { margin: 0; }
+.frame .after { margin-top: 8px; }
+.motion .frame .after { margin: 0; }
 .motion .frame { height: calc(100svh - 64px - 24px - 116px); margin-top: 24px; overflow: hidden; }
 .motion .frame img { border-radius: 0; position: absolute; inset: 0; height: 100%; }
 .edge { display: none; }
-.motion .edge { display: block; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); border: 2px solid #fff; border-radius: 50%; }
+.motion .edge { display: block; background: #fff; }
+.motion .edge, .motion .turn .lens { position: absolute; left: 50%; top: 50%; border-radius: 50%; }
+.motion .turn .lens { overflow: hidden; }
+html.motion .frame .after { inset: auto; left: 50%; top: 50%; max-width: none; background: none; }
 .note { display: flex; align-items: center; justify-content: space-between; gap: 8px 32px; width: min(100% - 48px, 1280px); height: 116px; margin-bottom: calc(100lvh - 100svh); }
 .note h3 { font-size: clamp(1.25rem, 2vw, 1.625rem); }
 .state { display: flex; align-items: center; gap: 14px; font-weight: 600; white-space: nowrap; }
@@ -186,6 +191,9 @@ rt { font: 500 max(.2em, 13px)/1.4 var(--sans); letter-spacing: 0; color: var(--
 .categories::before { left: calc(var(--d) * -.4); top: calc(var(--d) * -.5); }
 .time { overflow: clip; }
 .time::before { right: calc(var(--d) * -.3); top: calc(var(--d) * -.5); background-image: url(/images/rake-dark.svg); }
+
+/* 움직이는 것은 미리 따로 떼어 두어 폰이 매번 다시 그리지 않게 해요 */
+.motion :is(.lens, .lens img, .shade, .rings, .edge, .track, .tall img, .hero h1, .poem h2, .beat, .beat span, .beat strong) { will-change: transform, opacity; }
 
 /* 연락처 */
 .contact { background: var(--green); color: #fff; padding-bottom: 96px; }
@@ -258,4 +266,17 @@ rt { font: 500 max(.2em, 13px)/1.4 var(--sans); letter-spacing: 0; color: var(--
   .contact { padding-bottom: 64px; }
   .contact .logo { width: 200px; margin-top: 32px; }
   .contact dl > div { grid-template-columns: 88px 1fr; }
+}
+/* 폰: 스크롤과 어긋나 보이는 효과 대신, 들어올 때 한 번만 */
+@media (max-width: 760px) {
+  .motion .walk figure { opacity: .001; transition: transform .7s cubic-bezier(.2, .7, .2, 1), opacity .5s; transform: translateX(-20px); }
+  .motion .walk .post figure:last-child { transform: translateX(20px); }
+  .motion .walk .post figure.in { transform: none; opacity: 1; }
+  .motion .track { will-change: auto; }
+  .motion .wave { --t: 0; }
+  .motion .wave figure { transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+  .motion .wave.in { --t: 1; }
+  .motion .pic img { transform: scale(1.12); transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
+  .motion .pic.in img { transform: none; }
+  .contact { border-radius: 50% 50% 0 0 / 7vw 7vw 0 0; }
 }

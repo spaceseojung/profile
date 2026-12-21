@@ -1,11 +1,12 @@
 import Img from '../common/Img';
 import { processes } from '../../data/content';
-import { clamp, useScroll } from '../../lib/scroll';
+import { clamp, narrow, settle, useScroll } from '../../lib/scroll';
 
 /* 12장을 한 화면에. 살짝 어긋나 있던 사진이 스크롤을 따라 한 줄로 맞아떨어져요 */
 const DetailedProcesses = () => {
   const ref = useScroll<HTMLElement>((el) => {
     el.querySelectorAll<HTMLElement>('.wave').forEach((row) => {
+      if (narrow.matches) { row.style.removeProperty('--t'); settle(row); return; }
       const t = clamp((innerHeight - row.getBoundingClientRect().top) / (innerHeight * 0.3));
       row.style.setProperty('--t', t.toFixed(4));
     });
