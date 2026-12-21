@@ -193,7 +193,7 @@ html.motion .frame .after { inset: auto; left: 50%; top: 50%; max-width: none; b
 .time::before { right: calc(var(--d) * -.3); top: calc(var(--d) * -.5); background-image: url(/images/rake-dark.svg); }
 
 /* 움직이는 것은 미리 따로 떼어 두어 폰이 매번 다시 그리지 않게 해요 */
-.motion :is(.lens, .lens img, .shade, .rings, .edge, .track, .tall img, .hero h1, .poem h2, .beat, .beat span, .beat strong) { will-change: transform, opacity; }
+.motion .near :is(.lens, .lens img, .shade, .rings, .edge, .track, .tall img, h1, .poem h2, .beat, .beat span, .beat strong, .drift, .small) { will-change: transform, opacity; }
 
 /* 연락처 */
 .contact { background: var(--green); color: #fff; padding-bottom: 96px; }
@@ -272,7 +272,7 @@ html.motion .frame .after { inset: auto; left: 50%; top: 50%; max-width: none; b
   .motion .walk figure { opacity: .001; transition: transform .7s cubic-bezier(.2, .7, .2, 1), opacity .5s; transform: translateX(-20px); }
   .motion .walk .post figure:last-child { transform: translateX(20px); }
   .motion .walk .post figure.in { transform: none; opacity: 1; }
-  .motion .track { will-change: auto; }
+  .motion .near :is(.track, .drift) { will-change: auto; }
   .motion .wave { --t: 0; }
   .motion .wave figure { transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
   .motion .wave.in { --t: 1; }

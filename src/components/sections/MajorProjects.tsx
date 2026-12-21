@@ -1,34 +1,43 @@
 import Img from '../common/Img';
 import { pairs, projects } from '../../data/content';
-import { clamp, narrow, passed, preload, settle, useScroll } from '../../lib/scroll';
+import { box, clamp, keep, narrow, passed, preload, put, remeasure, settle, useScroll } from '../../lib/scroll';
 
 /* 큰 사진과 작은 사진을 두 장씩 묶어요 */
 const pairUp = projects.flatMap((p, i) => (i % 2 ? [] : [[p, projects[i + 1]] as const]));
 
 /* 산책로를 따라 시공 사례를 지나가요. 넓은 화면은 옆으로, 폰은 아래로 걸어요 */
 const Walk = () => {
+  /* 배치가 바뀔 때만 재는 값 */
+  const geo = keep(() => {
+    const el = ref.current!, stage = el.querySelector<HTMLElement>('.stage')!, track = el.querySelector<HTMLElement>('.track')!;
+    return {
+      sw: track.scrollWidth, w: stage.offsetWidth, h: stage.offsetHeight,
+      smalls: [...el.querySelectorAll<HTMLElement>('.small')].map((f) => ({ f, c: f.parentElement!.offsetLeft + f.parentElement!.offsetWidth / 2 })),
+    };
+  });
   const ref = useScroll<HTMLElement>((el, rect) => {
     const stage = el.querySelector<HTMLElement>('.stage')!, track = el.querySelector<HTMLElement>('.track')!;
     const across = el.querySelector<HTMLElement>('.path')!;
     if (narrow.matches) {
-      el.style.height = track.style.transform = '';
-      el.querySelectorAll<HTMLElement>('figure').forEach((f) => { f.style.transform = ''; settle(f); });
+      put(el, 'height', '');
+      put(track, 'transform', '');
+      el.querySelectorAll<HTMLElement>('figure').forEach((f) => { put(f, 'transform', ''); settle(f); });
       return;
     }
     preload(el);
-    el.querySelectorAll<HTMLElement>('.big').forEach((f) => { f.style.transform = ''; });
-    const travel = Math.max(0, track.scrollWidth - stage.offsetWidth);
-    const height = `${travel + stage.offsetHeight}px`;
-    if (el.style.height !== height) { el.style.height = height; rect = el.getBoundingClientRect(); }
+    el.querySelectorAll<HTMLElement>('.big').forEach((f) => put(f, 'transform', ''));
+    const g = geo(), travel = Math.max(0, g.sw - g.w), height = `${travel + g.h}px`;
+    if (el.style.height !== height) {
+      put(el, 'height', height);
+      remeasure();
+      const b = box(el), top = b.top - scrollY;
+      rect = { top, bottom: top + b.h, height: b.h };
+    }
     const x = passed(rect, stage) * travel;
-    track.style.transform = `translateX(${-x}px)`;
+    put(track, 'transform', `translateX(${-x}px)`);
     /* 작은 사진은 조금 더 멀리 있는 것처럼 살짝 다르게 움직여요 */
-    el.querySelectorAll<HTMLElement>('.small').forEach((f) => {
-      const r = f.parentElement!.getBoundingClientRect();
-      f.style.transform = `translateX(${clamp((r.left + r.width / 2) / stage.offsetWidth - 0.5, -1, 1) * stage.offsetWidth * 0.05}px)`;
-    });
-    across.style.clipPath =
-      `inset(0 ${Math.max(0, track.scrollWidth - x - stage.offsetWidth * 0.72)}px 0 0)`;
+    g.smalls.forEach(({ f, c }) => put(f, 'transform', `translateX(${clamp((c - x) / g.w - 0.5, -1, 1) * g.w * 0.05}px)`));
+    put(across, 'clip-path', `inset(0 ${Math.max(0, g.sw - x - g.w * 0.72)}px 0 0)`);
   });
 
   return (
@@ -60,25 +69,24 @@ const Walk = () => {
 
 /* 작업 중인 현장 위로 완성된 모습이 원으로 열려요 */
 const Turn = ({ pair }: { pair: (typeof pairs)[number] }) => {
+  const frameSize = keep(() => { const f = ref.current!.querySelector<HTMLElement>('.frame')!; return [f.offsetWidth, f.offsetHeight]; });
   const ref = useScroll<HTMLElement>((el, rect) => {
-    const stage = el.querySelector<HTMLElement>('.stage')!, frame = el.querySelector<HTMLElement>('.frame')!;
+    const stage = el.querySelector<HTMLElement>('.stage')!;
     const t = clamp((passed(rect, stage) - 0.04) / 0.82);
     /* 둥근 창을 키우고 안쪽 사진은 반대로 줄여요. 다시 그리지 않아서 폰에서도 매끄러워요 */
-    const w = frame.offsetWidth, h = frame.offsetHeight, full = Math.hypot(w, h) / 2 + 4, k = Math.max(t, 0.002);
+    const [w, h] = frameSize(), full = Math.hypot(w, h) / 2 + 4, k = Math.max(t, 0.002);
     const lens = el.querySelector<HTMLElement>('.lens')!, edge = el.querySelector<HTMLElement>('.edge')!, photo = el.querySelector<HTMLElement>('.after')!;
-    const size = `${full * 2}px`;
-    if (lens.style.width !== size || photo.style.width !== `${w}px` || photo.style.height !== `${h}px`) {
-      lens.style.width = lens.style.height = edge.style.width = edge.style.height = size;
-      photo.style.width = `${w}px`;
-      photo.style.height = `${h}px`;
-    }
-    lens.style.transform = `translate(-50%, -50%) scale(${k})`;
-    edge.style.transform = `translate(-50%, -50%) scale(${t ? k + 2 / full : 0})`;
-    photo.style.transform = `translate(-50%, -50%) scale(${1 / k})`;
+    const d = `${full * 2}px`;
+    [lens, edge].forEach((e) => { put(e, 'width', d); put(e, 'height', d); });
+    put(photo, 'width', `${w}px`);
+    put(photo, 'height', `${h}px`);
+    put(lens, 'transform', `translate(-50%, -50%) scale(${k})`);
+    put(edge, 'transform', `translate(-50%, -50%) scale(${t ? k + 2 / full : 0})`);
+    put(photo, 'transform', `translate(-50%, -50%) scale(${1 / k})`);
     const [a, b] = el.querySelectorAll<HTMLElement>('.state span');
-    a.style.opacity = String(1 - 0.55 * t);
-    b.style.opacity = String(0.45 + 0.55 * t);
-    el.querySelector<HTMLElement>('.state i')!.style.transform = `scaleX(${t})`;
+    put(a, 'opacity', String(1 - 0.55 * t));
+    put(b, 'opacity', String(0.45 + 0.55 * t));
+    put(el.querySelector<HTMLElement>('.state i')!, 'transform', `scaleX(${t})`);
   });
 
   return (

@@ -9,34 +9,78 @@ wide.addEventListener('change', () => {
   motion = wide.matches;
   document.documentElement.classList.toggle('motion', motion);
   if (!motion) document.querySelectorAll('main [style]').forEach((el) => el.removeAttribute('style'));
+  last = new WeakMap();
   askAll();
 });
 
 export const clamp = (n: number, a = 0, b = 1) => Math.min(b, Math.max(a, n));
 export const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
-const draws = new Set<() => void>();
+/* 구형 폰에서도 매끄럽도록: 위치는 화면 크기나 배치가 바뀔 때만 한 번 재고,
+   스크롤 중에는 저장해 둔 값에 스크롤 거리만 빼서 계산해요. 화면에는 바뀐 값만 써요 */
+let epoch = 1;
+export const remeasure = () => { epoch++; };
+type Box = { e: number; top: number; left: number; w: number; h: number };
+const boxes = new WeakMap<Element, Box>();
+export const box = (el: Element) => {
+  let b = boxes.get(el);
+  if (!b || b.e !== epoch) {
+    const r = el.getBoundingClientRect();
+    b = { e: epoch, top: r.top + scrollY, left: r.left, w: r.width, h: r.height };
+    boxes.set(el, b);
+  }
+  return b;
+};
+/* 배치가 바뀔 때만 다시 계산하는 값 */
+export const keep = <T,>(f: () => T) => {
+  let v: T, e = 0;
+  return () => (e === epoch ? v : ((e = epoch), (v = f())));
+};
+let last = new WeakMap<Element, Record<string, string>>();
+export const put = (el: HTMLElement | SVGElement, k: string, v: string) => {
+  let m = last.get(el);
+  if (!m) last.set(el, (m = {}));
+  if (m[k] === v) return;
+  m[k] = v;
+  el.style.setProperty(k, v);
+};
+
+export type Rect = { top: number; bottom: number; height: number };
+const draws = new Set<(y: number) => void>();
 let id = 0, all = false;
-const run = () => { id = 0; if (motion) draws.forEach((d) => d()); all = false; };
+const run = () => {
+  id = 0;
+  if (motion) { const y = scrollY; draws.forEach((d) => d(y)); }
+  all = false;
+};
 const ask = () => { id ||= requestAnimationFrame(run); };
 addEventListener('scroll', ask, { passive: true });
-/* 화면 크기가 바뀌면 멀리 있는 구역의 길이까지 한 번에 다시 계산해요 */
-const askAll = () => { all = true; ask(); };
+/* 화면 크기·배치가 바뀌면 다시 재고, 멀리 있는 구역까지 한 번에 맞춰요 */
+const askAll = () => { epoch++; all = true; ask(); };
 addEventListener('resize', askAll);
-addEventListener('load', ask, true); // 사진이 늦게 도착해도 자리를 다시 맞춰요
-document.fonts?.ready.then(ask);
+/* 사진 칸은 크기가 미리 정해져 있어서, 사진이 도착해도 다시 잴 필요가 없어요. 페이지 크기가 실제로 바뀔 때만 다시 재요 */
+addEventListener('load', ask, true);
+document.fonts?.ready.then(askAll);
+if (typeof ResizeObserver !== 'undefined') new ResizeObserver(askAll).observe(document.documentElement);
 
-/* 화면 근처에 있을 때만 draw를 불러요 */
-export function useScroll<T extends HTMLElement>(draw: (el: T, rect: DOMRect) => void) {
+/* 화면 근처에 있을 때만 draw를 불러요. 근처의 구역만 그래픽 메모리를 써요(.near) */
+export function useScroll<T extends HTMLElement>(draw: (el: T, rect: Rect) => void) {
   const ref = useRef<T>(null);
   useLayoutEffect(() => {
-    const step = () => {
+    let near: boolean | undefined;
+    const step = (y: number) => {
       const el = ref.current;
       if (!el) return;
-      const rect = el.getBoundingClientRect();
-      if (all || rect.bottom > -innerHeight && rect.top < innerHeight * 2) draw(el, rect);
+      const b = box(el), top = b.top - y, rect = { top, bottom: top + b.h, height: b.h };
+      const on = rect.bottom > -innerHeight && rect.top < innerHeight * 2;
+      if (on !== near) {
+        el.classList.toggle('near', (near = on));
+        /* 화면에 들어오기 전에 사진을 미리 받아 풀어 둬요. 들어오는 순간 멈칫하지 않게 */
+        if (on) el.querySelectorAll('img').forEach((i) => { i.loading = 'eager'; i.decode?.().catch(() => {}); });
+      }
+      if (all || on) draw(el, rect);
     };
-    if (motion) draw(ref.current!, ref.current!.getBoundingClientRect());
+    if (motion) step(scrollY);
     draws.add(step);
     ask();
     return () => { draws.delete(step); };
@@ -45,8 +89,8 @@ export function useScroll<T extends HTMLElement>(draw: (el: T, rect: DOMRect) =>
 }
 
 /* 고정 장면이 얼마나 지나갔는지 0~1. 폰 주소창이 접혀도 높이가 변하지 않는 .stage로 계산해요 */
-export const passed = (rect: DOMRect, stage: HTMLElement) =>
-  clamp(-rect.top / Math.max(1, rect.height - stage.offsetHeight));
+export const passed = (rect: Rect, stage: HTMLElement) =>
+  clamp(-rect.top / Math.max(1, rect.height - box(stage).h));
 
 export const narrow = matchMedia('(max-width: 760px)');
 

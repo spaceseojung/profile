@@ -1,16 +1,16 @@
 import Img from '../common/Img';
 import { experience, scenes } from '../../data/content';
-import { clamp, narrow, useScroll } from '../../lib/scroll';
+import { box, clamp, narrow, put, useScroll } from '../../lib/scroll';
 
 const SPEED = [-0.05, 0.09, 0.05, -0.08]; // 사진마다 조금씩 다른 속도로 흘러요
 
 const CompanyIntroduction = () => {
   const ref = useScroll<HTMLElement>((el) => {
     el.querySelectorAll<HTMLElement>('.drift').forEach((f, i) => {
-      if (narrow.matches) { f.style.transform = ''; return; }
-      const r = f.parentElement!.getBoundingClientRect();
-      const d = clamp((r.top + r.height / 2 - innerHeight / 2) / innerHeight, -1, 1);
-      f.style.transform = `translateY(${d * SPEED[i] * innerHeight}px)`;
+      if (narrow.matches) { put(f, 'transform', ''); return; }
+      const r = box(f.parentElement!);
+      const d = clamp((r.top - scrollY + r.h / 2 - innerHeight / 2) / innerHeight, -1, 1);
+      put(f, 'transform', `translateY(${d * SPEED[i] * innerHeight}px)`);
     });
   });
 
