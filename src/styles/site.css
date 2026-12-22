@@ -54,12 +54,13 @@ rt { font: 500 max(.2em, 13px)/1.4 var(--sans); letter-spacing: 0; color: var(--
 .slot { position: absolute; right: -2%; top: 50%; width: min(54vw, 100svh - 96px, 800px); aspect-ratio: 1; transform: translateY(-50%); }
 .gate { overflow: hidden; margin-bottom: 48px; }
 .gate img { height: auto; max-height: 62svh; }
-.shade, .rings { display: none; }
+.shade, .rings, .rings-still { display: none; }
 .motion .gate, .motion .shade { position: absolute; inset: 0; margin: 0; }
 .motion .gate { overflow: hidden; }
 .motion .gate .lens { position: absolute; left: 0; top: 0; overflow: hidden; transform-origin: 0 0; }
 .motion .gate img { position: absolute; left: 0; top: 0; border-radius: 0; background: none; width: 1714px; height: 800px; max-width: none; max-height: none; transform-origin: 0 0; }
 .motion .shade { display: block; background: #0e1710; opacity: 0; }
+.motion .rings-still { display: block; position: absolute; left: 0; top: 0; max-width: none; border-radius: 0; background: none; transform-origin: 0 0; visibility: hidden; }
 .motion .rings { display: block; position: absolute; left: 0; top: 0; overflow: visible; transform-origin: 0 0; }
 .rings path { fill: none; stroke: var(--green); stroke-width: 1.2; }
 .rings .thin { stroke-width: .5; }
@@ -129,7 +130,9 @@ rt { font: 500 max(.2em, 13px)/1.4 var(--sans); letter-spacing: 0; color: var(--
 .motion .frame { height: calc(100svh - 64px - 24px - 116px); margin-top: 24px; overflow: hidden; }
 .motion .frame img { border-radius: 0; position: absolute; inset: 0; height: 100%; }
 .edge { display: none; }
-.motion .edge { display: block; background: #fff; }
+.motion .edge { display: block; overflow: hidden; }
+/* 흰 테두리는 칠한 판을 둥글게 오려서 보여줘요. 크기가 바뀌어도 다시 그리지 않아요 */
+.motion .edge span { position: absolute; inset: 0; background: #fff; }
 .motion .edge, .motion .turn .lens { position: absolute; left: 50%; top: 50%; border-radius: 50%; }
 .motion .turn .lens { overflow: hidden; }
 html.motion .frame .after { inset: auto; left: 50%; top: 50%; max-width: none; background: none; }
@@ -193,7 +196,7 @@ html.motion .frame .after { inset: auto; left: 50%; top: 50%; max-width: none; b
 .time::before { right: calc(var(--d) * -.3); top: calc(var(--d) * -.5); background-image: url(/images/rake-dark.svg); }
 
 /* 움직이는 것은 미리 따로 떼어 두어 폰이 매번 다시 그리지 않게 해요 */
-.motion .near :is(.lens, .lens img, .shade, .rings, .edge, .track, .tall img, h1, .poem h2, .beat, .beat span, .beat strong, .drift, .small) { will-change: transform, opacity; }
+.motion .near :is(.lens, .lens img, .shade, .rings, .rings-still, .edge, .edge span, .track, .tall img, h1, .poem h2, .beat, .beat span, .beat strong, .drift, .small) { will-change: transform, opacity; }
 
 /* 연락처 */
 .contact { background: var(--green); color: #fff; padding-bottom: 96px; }

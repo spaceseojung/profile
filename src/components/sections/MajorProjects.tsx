@@ -94,7 +94,7 @@ const Turn = ({ pair }: { pair: (typeof pairs)[number] }) => {
       <div className="stage">
         <div className="frame">
           <Img src={pair.before} alt={`시공 중: ${pair.a}`} sizes="(max-width: 760px) 100vw, 1280px" />
-          <div className="edge" />
+          <div className="edge"><span /></div>
           <div className="lens">
             <Img className="after" src={pair.after} alt={`완성: ${pair.b}`} sizes="(max-width: 760px) 100vw, 1280px" />
           </div>

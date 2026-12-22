@@ -31,7 +31,13 @@ const HeroSection = () => {
     put(rings, 'width', wide);
     put(rings, 'height', wide);
     put(rings, 'transform', `translate(${cx}px, ${cy}px) scale(${r / (R * 2)}) translate(-50%, -50%)`);
-    put(rings, 'visibility', t === 1 ? 'hidden' : 'visible');
+    /* 사파리는 크기가 바뀌는 선 그림을 매 프레임 다시 그려요. 움직이는 동안에는 미리 그려 둔 그림으로 바꿔요 */
+    const still = $('.rings-still');
+    put(still, 'width', wide);
+    put(still, 'height', wide);
+    put(still, 'transform', rings.style.transform);
+    put(rings, 'visibility', t === 0 ? 'visible' : 'hidden');
+    put(still, 'visibility', t > 0 && t < 1 ? 'visible' : 'hidden');
     const h1 = $('h1');
     put(h1, 'opacity', String(1 - clamp(t / 0.3)));
     put(h1, 'transform', `translateY(${-t * H * 0.35}px)`);
@@ -65,6 +71,7 @@ const HeroSection = () => {
           <path pathLength={1} d="M171 156 A91 91 0 1 1 186 72" />
           <path className="thin" pathLength={1} d="M160 160 A85 85 0 1 1 178 66" />
         </svg>
+        <img className="rings-still" src="/images/company/rings.webp" alt="" aria-hidden="true" decoding="async" />
         <div className="wrap hero-in">
           <h1>
             <span className="lead">시간이 지날수록 가치있는 공간.</span>

@@ -53,7 +53,7 @@ export const projects = list('experience', [
 /* 같은 현장으로 보이는 작업 중 사진과 완성 사진 */
 export const pairs = [
   { title: '유림노르웨이숲 석가산', before: '/images/projects/projects_13', after: '/images/experience/EX4', a: '굴착기로 바위를 옮겨 석가산을 쌓는 모습', b: '완성된 석가산' },
-  { title: '경북환경연수원 모스인테리어', before: '/images/projects/projects_16', after: '/images/experience/EX8', a: '벽에 이끼를 손으로 붙이는 모습', b: '완성된 모스 벽' },
+  { title: '경북환경연수원 모스인테리어', before: '/images/projects/projects_16-flip', after: '/images/experience/EX8', a: '벽에 이끼를 손으로 붙이는 모습', b: '완성된 모스 벽' },
   { title: '신매 어린이공원 물놀이장', before: '/images/projects/projects_7', after: '/images/experience/EX5', a: '물놀이장 바닥을 마무리하는 모습', b: '완성된 물놀이장' },
 ];
 
