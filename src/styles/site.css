@@ -103,7 +103,7 @@ rt { font: 500 max(.2em, 13px)/1.4 var(--sans); letter-spacing: 0; color: var(--
 .track img { height: auto; aspect-ratio: 13 / 10; }
 .path { display: none; }
 .path.down { display: none; }
-.track figcaption { margin-top: 8px; font-size: 1.0625rem; font-weight: 600; }
+.track figcaption { margin-top: 8px; font-size: .9375rem; font-weight: 600; }
 .path path { fill: none; stroke: #dcdccb; stroke-width: 44; vector-effect: non-scaling-stroke; }
 
 @media (min-width: 761px) {
