@@ -14,7 +14,8 @@
   --gap: clamp(96px, 11vw, 168px);
 }
 * { box-sizing: border-box; margin: 0; }
-html { scroll-padding-top: 64px; -webkit-text-size-adjust: 100%; }
+/* 크롬 안드로이드의 스크롤 위치 자동 보정을 꺼요. 움직임은 스크롤 위치로 직접 계산하니, 브라우저가 위치를 옮기면 서로 밀고 당겨요 */
+html { overflow-anchor: none; scroll-padding-top: 64px; -webkit-text-size-adjust: 100%; }
 body { background: var(--paper); color: var(--ink); font: 400 1rem/1.6 var(--sans); font-synthesis: none; word-break: keep-all; overflow-wrap: anywhere; }
 img { display: block; width: 100%; object-fit: cover; background: #dde1d9; border-radius: var(--r); }
 a { color: inherit; text-decoration: none; }
@@ -294,5 +295,6 @@ html.motion .frame .after { inset: auto; left: 50%; top: 50%; max-width: none; b
   .motion .wave.in { --t: 1; }
   .motion .pic img { transform: scale(1.12); transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
   .motion .pic.in img { transform: none; }
+  .motion .now, .motion .now * { transition: none !important; }
   .contact { border-radius: 50% 50% 0 0 / 7vw 7vw 0 0; }
 }

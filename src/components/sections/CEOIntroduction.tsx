@@ -1,12 +1,12 @@
 import Img from '../common/Img';
 import { career } from '../../data/content';
-import { at, box, clamp, put, useScroll } from '../../lib/scroll';
+import { at, box, clamp, put, useScroll, VH } from '../../lib/scroll';
 
 const CEOIntroduction = () => {
   /* 사진은 그대로 두고, 지나가는 동안 아주 조금만 작아져요 */
   const ref = useScroll<HTMLElement>((el) => {
     const f = el.querySelector<HTMLElement>('.tall')!, b = box(f);
-    const t = clamp((innerHeight - b.top + at()) / (innerHeight + b.h));
+    const t = clamp((VH - b.top + at()) / (VH + b.h));
     put(f.querySelector('img')!, 'transform', `scale(${1.06 - 0.06 * t})`);
   });
 

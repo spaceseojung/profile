@@ -1,11 +1,11 @@
 import { contact } from '../../data/content';
-import { clamp, narrow, put, useScroll } from '../../lib/scroll';
+import { clamp, narrow, put, useScroll, VH } from '../../lib/scroll';
 
 const ContactInformation = () => {
   /* 둥근 언덕이 올라오면서 평평해져요 */
   const ref = useScroll<HTMLElement>((el, rect) => {
     if (narrow.matches) { put(el, 'border-radius', ''); return; }
-    const c = (1 - clamp((innerHeight - rect.top) / (innerHeight * 0.8))) * 16;
+    const c = (1 - clamp((VH - rect.top) / (VH * 0.8))) * 16;
     put(el, 'border-radius', `50% 50% 0 0 / ${c}vw ${c}vw 0 0`);
   });
 
