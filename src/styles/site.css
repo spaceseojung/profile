@@ -122,6 +122,14 @@ rt { font: 500 max(.2em, 13px)/1.4 var(--sans); letter-spacing: 0; color: var(--
   .motion .post:nth-of-type(odd) { padding-bottom: calc(14 * var(--u)); }
   .motion .post:nth-of-type(even) { padding-top: calc(14 * var(--u)); }
   .motion .post:nth-of-type(3n) { padding-top: calc(6 * var(--u)); }
+  /* 가로도 조금씩 어긋나게: 묶음 안에서 한 장을 옆으로 밀고, 묶음 사이 간격도 다르게 해요 */
+  .motion .post:nth-of-type(4n+1) .small { margin-left: calc(10 * var(--u)); }
+  .motion .post:nth-of-type(4n+2) { margin-right: 5vw; }
+  .motion .post:nth-of-type(4n+2) .big { margin-left: calc(6 * var(--u)); }
+  .motion .post:nth-of-type(4n+3) { margin-right: 2vw; }
+  .motion .post:nth-of-type(4n+3) .big { margin-left: calc(13 * var(--u)); }
+  .motion .post:nth-of-type(4n) { margin-right: 4.5vw; }
+  .motion .post:nth-of-type(4n) .big { margin-left: calc(4 * var(--u)); }
   .motion .path:not(.down) { display: block; position: absolute; left: 0; bottom: 8%; width: 100%; height: 64%; }
 }
 
