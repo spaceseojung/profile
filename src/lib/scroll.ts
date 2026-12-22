@@ -47,11 +47,23 @@ export const put = (el: HTMLElement | SVGElement, k: string, v: string) => {
 
 export type Rect = { top: number; bottom: number; height: number };
 const draws = new Set<(y: number) => void>();
-let id = 0, all = false;
+let id = 0, all = false, cur = -1;
+/* 움직임이 따르는 스크롤 위치(빠를 때는 살짝 뒤따라와요) */
+export const at = () => (cur < 0 ? scrollY : cur);
+/* 빠르게 넘길 때만 살짝 따라붙어요. 한 프레임에 크게 건너뛰거나 사파리가 스크롤 위치를 늦게 알려 줘도
+   매 프레임 스스로 조금씩 움직여서 끊기지 않아요. 천천히 스크롤하면 위치에 딱 붙어 있어요 */
+const follow = () => {
+  const y = scrollY, d = y - cur;
+  if (all || cur < 0 || Math.abs(d) <= 12 || Math.abs(d) > innerHeight) cur = y; // 메뉴처럼 한 화면 넘게 순간 이동하면 바로 맞춰요
+  else cur += d * 0.35;
+  return cur !== y;
+};
 const run = () => {
   id = 0;
-  if (motion) { const y = scrollY; draws.forEach((d) => d(y)); }
+  const moving = follow();
+  if (motion) draws.forEach((d) => d(cur));
   all = false;
+  if (moving) ask();
 };
 const ask = () => { id ||= requestAnimationFrame(run); };
 addEventListener('scroll', ask, { passive: true });
@@ -74,14 +86,18 @@ export function useScroll<T extends HTMLElement>(draw: (el: T, rect: Rect) => vo
       if (!el) return;
       const b = box(el), top = b.top - y, rect = { top, bottom: top + b.h, height: b.h };
       const on = rect.bottom > -innerHeight && rect.top < innerHeight * 2;
-      if (on !== near) {
-        el.classList.toggle('near', (near = on));
+      /* 그래픽 준비는 일찍 시작하고 늦게 풀어요. 빠르게 지나가도 준비와 해제가 몰리지 않게 */
+      const keep = near
+        ? rect.bottom > -innerHeight * 3 && rect.top < innerHeight * 4
+        : rect.bottom > -innerHeight * 1.5 && rect.top < innerHeight * 3;
+      if (keep !== near) {
+        el.classList.toggle('near', (near = keep));
         /* 화면에 들어오기 전에 사진을 미리 받아 풀어 둬요. 들어오는 순간 멈칫하지 않게 */
-        if (on) el.querySelectorAll('img').forEach((i) => { i.loading = 'eager'; i.decode?.().catch(() => {}); });
+        if (keep) el.querySelectorAll('img').forEach((i) => { i.loading = 'eager'; i.decode?.().catch(() => {}); });
       }
       if (all || on) draw(el, rect);
     };
-    if (motion) step(scrollY);
+    if (motion) step(cur < 0 ? scrollY : cur);
     draws.add(step);
     ask();
     return () => { draws.delete(step); };

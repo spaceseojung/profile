@@ -1,13 +1,13 @@
 import Img from '../common/Img';
 import { processes } from '../../data/content';
-import { box, clamp, narrow, put, settle, useScroll } from '../../lib/scroll';
+import { at, box, clamp, narrow, put, settle, useScroll } from '../../lib/scroll';
 
 /* 12장을 한 화면에. 살짝 어긋나 있던 사진이 스크롤을 따라 한 줄로 맞아떨어져요 */
 const DetailedProcesses = () => {
   const ref = useScroll<HTMLElement>((el) => {
     el.querySelectorAll<HTMLElement>('.wave').forEach((row) => {
       if (narrow.matches) { put(row, '--t', ''); settle(row); return; }
-      const t = clamp((innerHeight - (box(row).top - scrollY)) / (innerHeight * 0.3));
+      const t = clamp((innerHeight - (box(row).top - at())) / (innerHeight * 0.3));
       put(row, '--t', t.toFixed(4));
     });
   });

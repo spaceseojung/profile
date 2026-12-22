@@ -1,6 +1,6 @@
 import Img from '../common/Img';
 import { pairs, projects } from '../../data/content';
-import { box, clamp, keep, narrow, passed, preload, put, remeasure, settle, useScroll } from '../../lib/scroll';
+import { at, box, clamp, keep, narrow, passed, preload, put, remeasure, settle, useScroll } from '../../lib/scroll';
 
 /* 큰 사진과 작은 사진을 두 장씩 묶어요 */
 const pairUp = projects.flatMap((p, i) => (i % 2 ? [] : [[p, projects[i + 1]] as const]));
@@ -30,7 +30,7 @@ const Walk = () => {
     if (el.style.height !== height) {
       put(el, 'height', height);
       remeasure();
-      const b = box(el), top = b.top - scrollY;
+      const b = box(el), top = b.top - at();
       rect = { top, bottom: top + b.h, height: b.h };
     }
     const x = passed(rect, stage) * travel;
